@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikhil Tech | Cyber Security Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #07111f;
+    color: white;
+    line-height: 1.6;
+}
+
+header {
+    padding: 22px 8%;
+    background: #0d1b2d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #00e5ff;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+.hero {
+    text-align: center;
+    padding: 85px 20px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    color: #00e5ff;
+    margin-bottom: 12px;
+}
+
+.hero h2 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #c5d2e0;
+}
+
+.btn {
+    display: inline-block;
+    background: #00c9e8;
+    color: #06111e;
+    padding: 12px 22px;
+    margin: 22px 7px 0;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+section {
+    padding: 50px 8%;
+}
+
+section h2 {
+    color: #00e5ff;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.card {
+    background: #10243a;
+    padding: 25px;
+    border: 1px solid #1b4760;
+    border-radius: 12px;
+    max-width: 750px;
+    margin: 15px auto;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.skill {
+    background: #12334b;
+    border: 1px solid #00aeca;
+    padding: 12px 18px;
+    border-radius: 8px;
+}
+
+footer {
+    background: #0d1b2d;
+    text-align: center;
+    padding: 25px;
+    color: #aabaca;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+    nav a {
+        margin: 5px;
+    }
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NIKHIL TECH</div>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h1>Nikhil Kumar Mall</h1>
+    <h2>Aspiring Cyber Security Professional</h2>
+    <p>
+        Learning Cyber Security, Networking, Linux, Python
+        and Web Security. Building practical projects to
+        understand digital security and protect the online world.
+    </p>
+
+    <a class="btn"
+       href="https://www.linkedin.com/in/nikhilkumar-mall-a413a4275"
+       target="_blank">Connect on LinkedIn</a>
+
+    <a class="btn"
+       href="https://github.com/nikhilkumarmall89-png"
+       target="_blank">My GitHub</a>
+</div>
+
+<section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+        <p>
+            Hello! I am Nikhil Kumar Mall. I am learning
+            Cyber Security and working on practical projects.
+            My goal is to develop skills in security monitoring,
+            threat awareness and secure web development.
+        </p>
+    </div>
+</section>
+
+<section id="skills">
+    <h2>Learning & Skills</h2>
+    <div class="skills">
+        <div class="skill">Networking</div>
+        <div class="skill">Linux / Kali Linux</div>
+        <div class="skill">Python</div>
+        <div class="skill">Web Security</div>
+        <div class="skill">SOC Monitoring</div>
+        <div class="skill">Phishing Awareness</div>
+        <div class="skill">HTML & CSS</div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>My Project</h2>
+    <div class="card">
+        <h3>Advanced SOC Monitoring System</h3>
+        <p>
+            A beginner-level Cyber Security project using
+            Python and Flask. It is designed to explore
+            security log analysis, suspicious login detection
+            and security monitoring through a dashboard.
+        </p>
+        <p><b>Technology:</b> Python, Flask, SQLite, HTML, CSS</p>
+        <p><b>Status:</b> Learning / In Progress</p>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Connect With Me</h2>
+    <div class="card" style="text-align:center">
+        <p>Let's connect and learn about Cyber Security.</p>
+        <a class="btn"
+           href="https://www.linkedin.com/in/nikhilkumar-mall-a413a4275"
+           target="_blank">LinkedIn Profile</a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2027 NIKHIL TECH | Learning • Building • Securing</p>
+</footer>
+
+</body>
+</html>
