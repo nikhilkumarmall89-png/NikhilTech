@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIKHIL TECH | SOC Security Analyzer</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="logo">🛡️ NIKHIL TECH</div>
+    <p class="owner">Founder: Nikhil Kumar Mall</p>
+
+    <h3>SECURITY CENTER</h3>
+    <nav>
+        <a href="#dashboard">🏠 Dashboard</a>
+        <a href="#email">📧 Email Scanner</a>
+        <a href="#otp">🔐 OTP Security Lab</a>
+        <a href="#logs">📋 Security Logs</a>
+        <a href="#about">ℹ️ About Project</a>
+    </nav>
+
+    <div class="online">● LOCAL SYSTEM ONLINE</div>
+</aside>
+
+<main class="main">
+
+<header id="dashboard">
+    <div>
+        <h1>Advanced SOC Security Analyzer</h1>
+        <p>Security Operations Center | NIKHIL TECH</p>
+    </div>
+    <span class="live">● Monitoring Active</span>
+</header>
+
+<section class="cards">
+    <div class="card blue">
+        <h3>Total Events</h3>
+        <strong>{{ stats.total_events }}</strong>
+    </div>
+    <div class="card red">
+        <h3>High Alerts</h3>
+        <strong>{{ stats.high_alerts }}</strong>
+    </div>
+    <div class="card green">
+        <h3>Failed Logins</h3>
+        <strong>{{ stats.failed_logins }}</strong>
+    </div>
+    <div class="card purple">
+        <h3>Active Threats</h3>
+        <strong>{{ stats.active_threats }}</strong>
+    </div>
+</section>
+
+<section class="panel" id="email">
+    <h2>📧 Email Security Scanner</h2>
+    <p>Paste an email to check suspicious indicators.</p>
+
+    <label>Sender Email</label>
+    <input id="sender" type="email" placeholder="example@domain.com">
+
+    <label>Email Subject</label>
+    <input id="subject" type="text" placeholder="Enter email subject">
+
+    <label>Email Message</label>
+    <textarea id="emailbody" rows="5"
+    placeholder="Paste email message here..."></textarea>
+
+    <button onclick="scanEmail()">Analyze Email</button>
+
+    <div id="emailResult" class="result"></div>
+</section>
+
+<section class="panel" id="otp">
+    <h2>🔐 OTP Security Testing Lab</h2>
+    <p>Local demonstration of OTP expiry and reuse protection.</p>
+
+    <button onclick="createOTP()">Generate Demo OTP</button>
+
+    <div id="otpCreated" class="result"></div>
+
+    <label>Session Token</label>
+    <input id="otpToken" placeholder="Session token">
+
+    <label>Enter Six Digit OTP</label>
+    <input id="otpInput" inputmode="numeric"
+    maxlength="6" placeholder="Enter demo OTP">
+
+    <button onclick="verifyOTP()">Verify OTP</button>
+
+    <div id="otpResult" class="result"></div>
+</section>
+
+<section class="panel" id="logs">
+    <h2>📋 Security Event Logs</h2>
+
+    <div id="logArea">
+        {% for log in logs %}
+        <div class="log">
+            <span>{{ log.time }}</span>
+            <span>{{ log.event }}</span>
+            <b>{{ log.severity }}</b>
+        </div>
+        {% else %}
+        <p>No new security events.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="panel" id="about">
+    <h2>About Project</h2>
+    <p><b>Project:</b> Advanced SOC Security Analyzer</p>
+    <p><b>Founder & Developer:</b> Nikhil Kumar Mall</p>
+    <p><b>Framework:</b> Python Flask</p>
+    <p><b>Database:</b> SQLite - planned</p>
+    <p><b>Version:</b> 1.0</p>
+    <p><b>Purpose:</b> Cyber Security Learning & Authorized Testing</p>
+</section>
+
+<footer>
+    © 2027 NIKHIL TECH<br><br>
+    Founder & Developer: Nikhil Kumar Mall
+</footer>
+
+</main>
+
+<script>
+async function scanEmail() {
+    const result = document.getElementById("emailResult");
+    result.innerHTML = "Analyzing email...";
+
+    try {
+        const response = await fetch("/scan-email", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                sender: document.getElementById("sender").value,
+                subject: document.getElementById("subject").value,
+                body: document.getElementById("emailbody").value
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) throw new Error(data.error || "Scan failed");
+
+        result.replaceChildren();
+
+        const heading = document.createElement("h3");
+        heading.textContent = data.result + " — " + data.score + "/100";
+        result.appendChild(heading);
+
+        data.findings.forEach(item => {
+            const p = document.createElement("p");
+            p.textContent = "• " + item;
+            result.appendChild(p);
+        });
+
+        const note = document.createElement("small");
+        note.textContent = data.note;
+        result.appendChild(note);
+
+    } catch (error) {
+        result.textContent = error.message;
+    }
+}
+
+async function createOTP() {
+    const result = document.getElementById("otpCreated");
+    result.textContent = "Generating...";
+
+    try {
+        const response = await fetch("/otp/create", {method: "POST"});
+        const data = await response.json();
+
+        document.getElementById("otpToken").value = data.token;
+
+        result.textContent =
+            "Demo OTP: " + data.demo_otp +
+            " | Valid for 2 minutes. Use only in this local lab.";
+
+    } catch (error) {
+        result.textContent = "OTP generation failed";
+    }
+}
+
+async function verifyOTP() {
+    const result = document.getElementById("otpResult");
+    result.textContent = "Checking...";
+
+    try {
+        const response = await fetch("/otp/verify", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                token: document.getElementById("otpToken").value,
+                otp: document.getElementById("otpInput").value
+            })
+        });
+
+        const data = await response.json();
+        result.textContent = data.message;
+
+    } catch (error) {
+        result.textContent = "Verification failed";
+    }
+}
+</script>
+
+</body>
+</html>
